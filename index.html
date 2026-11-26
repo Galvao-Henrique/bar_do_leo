@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D4311C">
+<title>Cardápio · Bar do Léo</title>
+<meta name="description" content="Cardápio do Bar do Léo: drinks, cervejas, combos, porções, espetos e lanches.">
+<style>
+@font-face{font-family:"Montserrat";src:url(fonts/Montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Pacifico";src:url(fonts/Pacifico.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Titan One";src:url(fonts/TitanOne.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Caveat Brush";src:url(fonts/CaveatBrush.woff2) format("woff2");font-display:swap}
+
+:root{
+  --red:#D4311C; --red-text:#B82813; --cream:#F5ECDD; --on-red:#FFF7EA; --ink:#0E0B0A;
+  --mute:#51463F; --dot:#B9AA97; --coral:#F08A78; --on-red-dot:#F2A89B;
+  --sans:"Montserrat","Segoe UI",system-ui,sans-serif;
+  --brush:"Caveat Brush","Segoe Script",cursive;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.3;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--cream)}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.cover a:focus-visible,.box a:focus-visible{outline-color:var(--cream)}
+ul{list-style:none}
+
+/* ---------- pages ---------- */
+.page{position:relative;background:var(--cream);max-width:760px;margin:0 auto;padding:28px 22px 22px;scroll-margin-top:0}
+.page + .page{margin-top:10px}
+@media(min-width:800px){.page{border-radius:28px;margin-top:28px!important;padding:44px 44px 28px}.page:first-child{margin-top:28px!important}body{padding-bottom:28px}}
+
+.logo{display:block;width:100%;height:auto;--s:var(--ink);--l:var(--red);--g:var(--cream);overflow:visible}
+#logo .script{fill:var(--s);stroke:var(--s);stroke-width:5;stroke-linejoin:round;font-family:"Pacifico",cursive}
+#logo .block{fill:var(--l);font-family:"Titan One",sans-serif}
+#logo .cut{fill:var(--g)}
+
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:26px}
+.head h2{white-space:normal}@media(min-width:620px){.head h2{white-space:nowrap}}
+.head .logo-link{flex:none;width:clamp(84px,20vw,150px)}
+.head h2{font-size:clamp(38px,10.5vw,78px);font-weight:900;color:var(--red);letter-spacing:-.02em;line-height:.95;text-align:right;margin-top:4px}
+
+.cols{display:grid;grid-template-columns:1fr;gap:0 40px}
+@media(min-width:620px){.cols{grid-template-columns:1fr 1fr}}
+
+h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:25px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;padding:26px 0 8px;border-bottom:3px solid var(--ink);margin-bottom:6px}
+h3 small{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--red-text);white-space:nowrap}
+.cols > div > h3:first-child{padding-top:6px}
+
+.list li{padding-top:11px}
+.r{display:flex;align-items:baseline;gap:10px}
+.n{flex:1;display:flex;align-items:baseline;gap:10px;font-weight:500}
+.n::after{content:"";flex:1;min-width:14px;border-bottom:2px dotted var(--dot);transform:translateY(-4px)}
+.r b{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.list small{display:block;font-size:13.5px;font-weight:500;color:var(--mute);margin-top:2px}
+.lead{font-size:14px;font-weight:700;color:var(--mute);margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.chips span{border:2.5px solid var(--ink);border-radius:999px;padding:7px 17px;font-weight:800;font-size:15px}
+
+/* red panels */
+.box{background:var(--red);color:var(--on-red);border-radius:24px;padding:24px 24px 26px;margin-top:30px}
+.box h3{color:var(--on-red);border-color:var(--on-red);padding-top:0;font-size:32px;margin-bottom:10px}
+.box h3 small{color:var(--on-red);font-size:12.5px}
+.box .n{font-weight:600}
+.box .n::after{border-color:var(--on-red-dot)}
+.box .r b{font-weight:800}
+.box .cols{gap:0 36px}
+
+/* black pills */
+.pill{background:var(--ink);color:var(--cream);border-radius:20px;padding:18px 22px}
+.pill .tag{font-family:var(--brush);font-size:26px;color:var(--coral);line-height:1}
+.pill .price{font-size:34px;font-weight:900;white-space:nowrap;line-height:1}
+.pill small{display:block;font-size:14.5px;font-weight:500;color:#D8D0C3}
+
+.house{display:flex;align-items:center;gap:16px;margin-top:22px}
+.house .tag{transform:rotate(-4deg);flex:none}
+.house strong{display:block;font-size:20px;font-weight:800;line-height:1.15}
+.house .price{margin-left:auto}
+
+.offers{display:grid;grid-template-columns:1fr;gap:14px;margin-top:26px}
+@media(min-width:620px){.offers{grid-template-columns:1fr 1fr}}
+.offer{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:150px}
+.offer p{font-size:17px;font-weight:500;line-height:1.35}
+.offer p b{font-weight:800}
+.offer .price{font-size:32px}
+
+.sinuca{display:flex;align-items:center;gap:14px;border:3px solid var(--ink);border-radius:20px;padding:14px 18px;margin-top:22px}
+.ball{flex:none;width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-weight:900;font-size:24px}
+.sinuca strong{display:block;font-size:26px;font-weight:900;line-height:1}
+.sinuca small{font-size:14px;font-weight:600;color:var(--mute)}
+.sinuca .price{margin-left:auto;font-size:36px;font-weight:900;color:var(--red-text);white-space:nowrap}
+
+.tiles{display:grid;grid-template-columns:1fr;gap:12px}
+.tiles.three{grid-template-columns:repeat(3,1fr)}
+.tile{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px 18px}
+.tile .nm{display:block;font-size:19px;font-weight:800;line-height:1.2}
+.tile .pr{display:block;font-size:30px;font-weight:900;color:var(--red-text);margin-top:6px}
+.box .brush{font-family:var(--brush);font-size:26px;letter-spacing:.01em;transform:rotate(-3deg);display:inline-block}
+.box .head2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:3px solid var(--on-red);padding-bottom:8px;margin-bottom:16px}
+.box .head2 h3{border:0;margin:0;padding:0}
+.box .tiles{grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:520px){.box .tiles{grid-template-columns:1fr}.tile{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.tile .pr{margin-top:0}}
+
+.lanche{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:26px}
+.lanche strong{display:block;font-size:19px;font-weight:900;text-transform:uppercase}
+.lanche small{font-size:14.5px;font-weight:500;color:#D8D0C3}
+.lanche .price{font-size:32px}
+
+.bye{font-family:var(--brush);color:var(--red-text);font-size:36px;text-align:center;margin:30px 0 8px;transform:rotate(-2deg)}
+
+.foot{display:flex;justify-content:space-between;gap:16px;margin-top:30px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.foot a{text-decoration:none;white-space:nowrap}
+
+/* ---------- cover ---------- */
+.cover{background:var(--red);color:var(--on-red);min-height:min(100svh,880px);display:flex;flex-direction:column;padding-top:max(28px,env(safe-area-inset-top))}
+@media(min-width:800px){.cover{min-height:min(1000px,calc(100svh - 56px))}}
+.cover .top{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:800;letter-spacing:clamp(.12em,.7vw,.26em);text-transform:uppercase}
+.cover .logo-wrap{flex:1;display:grid;place-items:center;padding:36px 0}
+.cover .logo{--s:var(--cream);--l:var(--cream);--g:var(--red);width:min(100%,560px)}
+.cover .house{margin-top:0}
+.cover .pill small.k{font-size:12px;font-weight:800;letter-spacing:.24em;color:var(--coral);margin-bottom:4px}
+.cover .pill strong{font-size:clamp(24px,7vw,44px);font-weight:900;letter-spacing:-.01em;line-height:1.05;display:block}
+.cover .pill .price{font-size:clamp(38px,11vw,64px);display:flex;align-items:flex-start;gap:4px}
+.cover .pill .price i{font-style:normal;font-size:max(16px,.38em);margin-top:.15em}
+.cover .pill{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:26px;padding:22px 26px}
+.cover .go{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.cover .go a{display:block;text-decoration:none;border:2.5px solid var(--on-red);border-radius:18px;padding:14px 14px 16px;min-height:96px;transition:background .25s var(--ease),color .25s var(--ease)}
+.cover .go a:hover,.cover .go a:active{background:var(--cream);color:var(--red-text)}
+.cover .go span{display:block;font-size:12px;font-weight:800;letter-spacing:.2em;margin-bottom:8px}
+.cover .go strong{display:block;font-size:clamp(15px,4.2vw,20px);font-weight:900;line-height:1.15;text-transform:uppercase}
+.cover .foot{justify-content:center;text-align:center;color:var(--on-red);margin-top:22px}
+@media(max-width:420px){.cover .go{gap:8px}.cover .go a{padding:12px 10px;border-radius:14px}.cover .go span{letter-spacing:.14em}}
+
+@media(max-width:520px){
+  .box .head2{flex-direction:column;gap:6px}
+  .box .head2 small{letter-spacing:.14em!important}
+  .house{display:grid;grid-template-columns:auto 1fr;gap:10px 14px}
+  .house .tag{grid-column:1}
+  .house .price{grid-column:2;grid-row:1;margin-left:0;text-align:right}
+  .house > div{grid-column:1 / -1}
+  .cover .pill{padding:18px 18px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .cover .logo .part{opacity:0;transform:translateY(26px);animation:rise .9s var(--ease) forwards}
+  .cover .logo .p2{animation-delay:.12s}
+  .cover .logo .p3{animation-delay:.24s}
+  @keyframes rise{to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 640 470">
+    <g class="part p1"><text class="script" x="40" y="215" font-size="196" textLength="560" lengthAdjust="spacingAndGlyphs" transform="rotate(-4 320 150)">Bar do</text></g>
+    <g class="part p2"><text class="block" x="30" y="450" font-size="270" textLength="372" lengthAdjust="spacingAndGlyphs">LE</text></g>
+    <g class="part p3">
+      <rect class="block" x="418" y="236" width="196" height="224" rx="36"/>
+      <path class="cut" d="M452 292 Q516 310 576 288 L546 372 L574 410 L520 412 L474 410 L492 372 Z"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ============ CAPA ============ -->
+<main>
+<section class="page cover" id="capa" aria-label="Capa">
+  <div class="top"><span>Cardápio</span><span>Bar · Sinuca · Churrasco</span></div>
+  <div class="logo-wrap"><svg class="logo" viewBox="0 0 640 470" role="img" aria-label="Bar do Léo"><use href="#logo"/></svg></div>
+  <div class="pill">
+    <div><small class="k">DRINK DA CASA</small><strong>BAR DO LÉO</strong><small>Licor 43 + Schweppes</small></div>
+    <div class="price"><i>R$</i>40</div>
+  </div>
+  <nav class="go" aria-label="Seções do cardápio">
+    <a href="#drinks"><span>02</span><strong>Drinks</strong></a>
+    <a href="#geladas"><span>03</span><strong>Cervejas &amp; Combos</strong></a>
+    <a href="#brasa"><span>04</span><strong>Porções &amp; Espetos</strong></a>
+  </nav>
+  <p class="foot">Proibida a venda de bebidas alcoólicas para menores de 18 anos · Beba com moderação</p>
+</section>
+
+<!-- ============ DRINKS ============ -->
+<section class="page" id="drinks" aria-labelledby="t-drinks">
+  <div class="head">
+    <a class="logo-link" href="#capa" aria-label="Voltar à capa"><svg class="logo" viewBox="0 0 640 470" role="img" aria-label="Bar do Léo"><use href="#logo"/></svg></a>
+    <h2 id="t-drinks">DRINKS</h2>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Nacionais <small>550 ML</small></h3>
+      <ul class="list">
+        <li><div class="r"><span class="n">Whiskey</span><b>R$&nbsp;10</b></div></li>
+        <li><div class="r"><span class="n">Gin</span><b>R$&nbsp;16</b></div></li>
+        <li><div class="r"><span class="n">Smirnoff</span><b>R$&nbsp;18</b></div></li>
+      </ul>
+      <h3>Caipirinhas</h3>
+      <ul class="list">
+        <li><div class="r"><span class="n">Com cachaça</span><b>R$&nbsp;15</b></div></li>
+        <li><div class="r"><span class="n">Com Smirnoff</span><b>R$&nbsp;25</b></div></li>
+      </ul>
+      <p class="lead">Escolha a fruta:</p>
+      <div class="chips"><span>Limão</span><span>Morango</span><span>Maracujá</span><span>Pitaya</span></div>
+      <ul class="list">
+        <li><div class="r"><span class="n">Caipiroska do Serjão</span><b>R$&nbsp;25</b></div><small>pitaya + suco de laranja</small></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Importados <small>550 ML</small></h3>
+      <ul class="list">
+        <li><div class="r"><span class="n">White Horse</span><b>R$&nbsp;30</b></div></li>
+        <li><div class="r"><span class="n">Absolut</span><b>R$&nbsp;32</b></div></li>
+        <li><div class="r"><span class="n">Beefeater</span><b>R$&nbsp;35</b></div></li>
+        <li><div class="r"><span class="n">Tanqueray</span><b>R$&nbsp;40</b></div></li>
+        <li><div class="r"><span class="n">Jack Daniel's</span><b>R$&nbsp;40</b></div></li>
+      </ul>
+      <h3>Especiais</h3>
+      <ul class="list">
+        <li><div class="r"><span class="n">Campari com laranja</span><b>R$&nbsp;25</b></div><small>Campari + suco de laranja</small></li>
+        <li><div class="r"><span class="n">Dose de canelinha</span><b>R$&nbsp;8</b></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="head2"><h3>Premium</h3><small style="font-size:12px;font-weight:800;letter-spacing:.2em">PRA QUEM CHEGA CHEGANDO</small></div>
+    <div class="cols">
+      <ul class="list">
+        <li><div class="r"><span class="n">Absolut sabores</span><b>R$&nbsp;35</b></div></li>
+        <li><div class="r"><span class="n">Beefeater sabores</span><b>R$&nbsp;40</b></div></li>
+        <li><div class="r"><span class="n">Jack Daniel's sabores</span><b>R$&nbsp;45</b></div></li>
+      </ul>
+      <ul class="list">
+        <li><div class="r"><span class="n">Cîroc</span><b>R$&nbsp;45</b></div></li>
+        <li><div class="r"><span class="n">Cîroc sabores</span><b>R$&nbsp;50</b></div></li>
+      </ul>
+    </div>
+    <div class="pill house">
+      <span class="tag">da casa!</span>
+      <div><strong>DRINK BAR DO LÉO</strong><small>Licor 43 + Schweppes</small></div>
+      <span class="price">R$&nbsp;40</span>
+    </div>
+  </div>
+  <p class="foot"><span>Proibida a venda de bebidas alcoólicas para menores de 18 anos</span><a href="#capa">02 / 04</a></p>
+</section>
+
+<!-- ============ GELADAS ============ -->
+<section class="page" id="geladas" aria-labelledby="t-geladas">
+  <div class="head">
+    <a class="logo-link" href="#capa" aria-label="Voltar à capa"><svg class="logo" viewBox="0 0 640 470" role="img" aria-label="Bar do Léo"><use href="#logo"/></svg></a>
+    <h2 id="t-geladas">GELADAS</h2>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Cervejas &amp; RTD</h3>
+      <ul class="list">
+        <li><div class="r"><span class="n">Original long neck</span><b>R$&nbsp;9</b></div></li>
+        <li><div class="r"><span class="n">Heineken</span><b>R$&nbsp;10</b></div></li>
+        <li><div class="r"><span class="n">Corona</span><b>R$&nbsp;11</b></div></li>
+        <li><div class="r"><span class="n">Skol Beats sabores</span><b>R$&nbsp;13</b></div></li>
+        <li><div class="r"><span class="n">Antarctica 600 ml</span><b>R$&nbsp;14</b></div></li>
+        <li><div class="r"><span class="n">Original 600 ml</span><b>R$&nbsp;16</b></div></li>
+        <li><div class="r"><span class="n">Heineken 600 ml</span><b>R$&nbsp;18</b></div></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Sem álcool</h3>
+      <ul class="list">
+        <li><div class="r"><span class="n">Água</span><b>R$&nbsp;5</b></div></li>
+        <li><div class="r"><span class="n">Água com gás</span><b>R$&nbsp;6</b></div></li>
+        <li><div class="r"><span class="n">Refrigerante</span><b>R$&nbsp;8</b></div></li>
+        <li><div class="r"><span class="n">Red Bull</span><b>R$&nbsp;15</b></div></li>
+      </ul>
+      <div class="sinuca"><span class="ball" aria-hidden="true">8</span><div><strong>SINUCA</strong><small>ficha avulsa</small></div><span class="price">R$&nbsp;3</span></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="head2"><h3>Combos</h3><small style="font-size:12px;font-weight:800;letter-spacing:.2em">GARRAFA + 5 RED BULL</small></div>
+    <div class="cols">
+      <ul class="list">
+        <li><div class="r"><span class="n">Smirnoff</span><b>R$&nbsp;230</b></div></li>
+        <li><div class="r"><span class="n">Absolut</span><b>R$&nbsp;260</b></div></li>
+        <li><div class="r"><span class="n">Beefeater</span><b>R$&nbsp;260</b></div></li>
+        <li><div class="r"><span class="n">Tanqueray</span><b>R$&nbsp;280</b></div></li>
+      </ul>
+      <ul class="list">
+        <li><div class="r"><span class="n">Licor 43</span><b>R$&nbsp;300</b></div></li>
+        <li><div class="r"><span class="n">Jack Daniel's</span><b>R$&nbsp;320</b></div></li>
+        <li><div class="r"><span class="n">Cîroc Red Berry</span><b>R$&nbsp;370</b></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="offers">
+    <div class="pill offer"><div><span class="tag">oferta</span><p style="margin-top:8px"><b>3 fichas de sinuca + 6 Heineken long neck</b> ou 4 copos de Gin</p></div><span class="price">R$&nbsp;70</span></div>
+    <div class="pill offer"><div><span class="tag">oferta</span><p style="margin-top:8px"><b>Baldão de Beats</b> · 6 unidades</p></div><span class="price">R$&nbsp;65</span></div>
+  </div>
+  <p class="foot"><span>Proibida a venda de bebidas alcoólicas para menores de 18 anos</span><a href="#capa">03 / 04</a></p>
+</section>
+
+<!-- ============ NA BRASA ============ -->
+<section class="page" id="brasa" aria-labelledby="t-brasa">
+  <div class="head">
+    <a class="logo-link" href="#capa" aria-label="Voltar à capa"><svg class="logo" viewBox="0 0 640 470" role="img" aria-label="Bar do Léo"><use href="#logo"/></svg></a>
+    <h2 id="t-brasa">NA BRASA</h2>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Porções</h3>
+      <ul class="list">
+        <li><div class="r"><span class="n">Mandioca</span><b>R$&nbsp;30</b></div></li>
+        <li><div class="r"><span class="n">Batata frita individual</span><b>R$&nbsp;10</b></div></li>
+        <li><div class="r"><span class="n">Batata frita grande</span><b>R$&nbsp;25</b></div></li>
+        <li><div class="r"><span class="n">Torresmo</span><b>R$&nbsp;35</b></div></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Espetos</h3>
+      <ul class="list">
+        <li><div class="r"><span class="n">Fraldinha / alcatra</span><b>R$&nbsp;10</b></div></li>
+        <li><div class="r"><span class="n">Medalhão</span><b>R$&nbsp;10</b></div></li>
+        <li><div class="r"><span class="n">Linguiça</span><b>R$&nbsp;10</b></div></li>
+        <li><div class="r"><span class="n">Coração</span><b>R$&nbsp;10</b></div></li>
+        <li><div class="r"><span class="n">Kafta com queijo</span><b>R$&nbsp;12</b></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="head2"><h3>Churrasco</h3><span class="brush">monte o seu!</span></div>
+    <div class="tiles">
+      <div class="tile"><span class="nm">Peça de picanha</span><span class="pr">R$&nbsp;150</span></div>
+      <div class="tile"><span class="nm">Carvão</span><span class="pr">R$&nbsp;15</span></div>
+      <div class="tile"><span class="nm">Saco de gelo</span><span class="pr">R$&nbsp;15</span></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:8px">Lanches &amp; Almoço</h3>
+  <div class="cols">
+    <ul class="list">
+      <li><div class="r"><span class="n">X-Burger</span><b>R$&nbsp;18</b></div><small>pão, carne e queijo</small></li>
+      <li><div class="r"><span class="n">X-Salada</span><b>R$&nbsp;20</b></div><small>pão, carne, queijo e salada</small></li>
+      <li><div class="r"><span class="n">Prato do dia</span><b>R$&nbsp;20</b></div><small>no almoço</small></li>
+    </ul>
+    <ul class="list">
+      <li><div class="r"><span class="n">X-Bacon</span><b>R$&nbsp;20</b></div><small>pão, carne, queijo e bacon</small></li>
+      <li><div class="r"><span class="n">X-Salada bacon</span><b>R$&nbsp;22</b></div><small>pão, carne, queijo, salada e bacon</small></li>
+    </ul>
+  </div>
+
+  <div class="pill lanche">
+    <div><strong>Lanche do Léo</strong><small>2 hambúrgueres, cheddar, bacon, salada e cebola caramelizada</small></div>
+    <span class="price">R$&nbsp;30</span>
+  </div>
+
+  <p class="bye">bom apetite, e bom rolê.</p>
+  <p class="foot"><span>Proibida a venda de bebidas alcoólicas para menores de 18 anos</span><a href="#capa">04 / 04</a></p>
+</section>
+</main>
+</body>
+</html>
